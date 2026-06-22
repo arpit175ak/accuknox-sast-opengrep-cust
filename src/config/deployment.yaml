@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: customer-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: customer-api
+  template:
+    metadata:
+      labels:
+        app: customer-api
+    spec:
+      containers:
+        - name: customer-api
+          image: customer-api:latest
+          securityContext:
+            privileged: true
+            runAsUser: 0
+          env:
+            - name: APP_DEBUG
+              value: "true"
+            - name: TLS_VERIFY
+              value: "false"

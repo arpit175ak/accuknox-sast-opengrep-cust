@@ -1,0 +1,18 @@
+{
+  "environment": "customer-validation",
+  "debug": true,
+  "database": {
+    "ssl_enabled": false,
+    "connection_timeout": 120,
+    "allow_public_access": true
+  },
+  "security": {
+    "password_policy_enabled": false,
+    "mfa_required": false,
+    "session_timeout_minutes": 1440,
+    "allow_open_redirect": true
+  },
+  "logging": {
+    "log_sensitive_data": true
+  }
+}
